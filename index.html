@@ -1,401 +1,221 @@
 <!doctype html>
+<!--
+  Modern Amazon Affiliate Landing Page
+  -------------------------------------------------
+  - Single-file HTML/CSS/JS template (responsive)
+  - Replace product images and affiliate links (look for PLACEHOLDERS)
+    * Replace `IMG_SRC_HERE` with product image URL or local path
+    * Replace `AFFILIATE_LINK_HERE` with your Amazon associate/affiliate link
+  - Add more product cards by copying the <article class="card"> block
+  - Optional: connect to Google Analytics, add server-side rendering, or integrate a CMS
+
+  Quick edit tips:
+  - To change the brand/name: edit the <span class="brand"> element inside the header
+  - To change primary color: update --primary in :root
+
+  Enjoy — I built a clean, modern, mobile-first layout. If you want a React version,
+  or a CMS-compatible export (WordPress, Shopify), tell me and I'll convert it.
+-->
+
 <html lang="en">
 <head>
-  <meta charset="utf-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <title>The Real Market — Dropship</title>
-  <meta name="description" content="The Real Market — curated dropship finds, high-converting product pages, animated UI and fast checkout." />
-  <link rel="preconnect" href="https://fonts.googleapis.com">
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link href="https://fonts.googleapis.com/css2?family=Inter:wght@300;400;600;700;800&display=swap" rel="stylesheet">
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width,initial-scale=1">
+  <title>ShopSmart — Best Deals from Amazon</title>
+  <meta name="description" content="Hand-picked Amazon deals and reviews. Click to buy — I may earn a commission.">
   <style>
     :root{
-      --bg:#0f172a; --bg-soft:#0b1220; --card:#0f172a; --card-2:#0b1220; --muted:#94a3b8;
-      --accent:#0ea5ff; --accent-2:#7c3aed; --accent-3:#f472b6; --glass: rgba(255,255,255,0.04);
-      --radius:18px; --shadow: 0 10px 30px rgba(2,6,23,0.6); --glass-2: rgba(255,255,255,0.02);
-      --maxW:1200px;
+      --bg:#0f1724; /* deep slate */
+      --card:#0b1220;
+      --muted:#94a3b8;
+      --text:#e6eef8;
+      --primary:#06b6d4; /* teal */
+      --glass: rgba(255,255,255,0.03);
+      --radius:14px;
+      --container:1200px;
+      font-family: Inter, ui-sans-serif, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial;
     }
     *{box-sizing:border-box}
-    html,body{height:100%}
-    body{margin:0;font-family:Inter, system-ui, -apple-system, "Segoe UI", Roboto, "Helvetica Neue", Arial; background:linear-gradient(180deg,#071026 0%, #071025 100%); color:rgba(255,255,255,0.96); -webkit-font-smoothing:antialiased; -moz-osx-font-smoothing:grayscale}
+    body{margin:0;background:linear-gradient(180deg,var(--bg),#051022);color:var(--text);-webkit-font-smoothing:antialiased}
+    .wrap{max-width:var(--container);margin:32px auto;padding:0 20px}
 
-    /* container */
-    .container{max-width:var(--maxW);margin:0 auto;padding:20px}
+    header{display:flex;align-items:center;justify-content:space-between;margin-bottom:28px}
+    .brand{display:flex;gap:12px;align-items:center;font-weight:700}
+    .logo{width:44px;height:44px;border-radius:10px;background:linear-gradient(135deg,var(--primary),#8b5cf6);display:grid;place-items:center;font-weight:800}
+    nav{display:flex;gap:14px;align-items:center}
+    nav a{color:var(--muted);text-decoration:none;font-weight:600}
+    .cta{background:linear-gradient(90deg,var(--primary),#7c3aed);padding:10px 14px;border-radius:10px;font-weight:700;color:#021021;text-decoration:none}
 
-    /* header */
-    header{position:sticky;top:0;z-index:60;background:linear-gradient(180deg, rgba(4,6,15,0.6), rgba(4,6,15,0.35));backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,0.03)}
-    .nav{display:flex;align-items:center;gap:16px;justify-content:space-between;padding:12px 0}
-    .brand{display:flex;align-items:center;gap:12px}
-    .logo{width:56px;height:56px;border-radius:14px;background:linear-gradient(135deg,var(--accent),var(--accent-2));display:flex;align-items:center;justify-content:center;color:#031024;font-weight:900;font-size:18px;box-shadow:0 8px 30px rgba(124,58,237,0.16)}
-    .brand h1{font-size:18px;margin:0}
-    .brand small{display:block;color:var(--muted);font-size:12px;margin-top:2px}
+    .hero{display:grid;grid-template-columns:1fr 420px;gap:28px;align-items:center;margin-bottom:36px}
+    .hero h1{font-size:2.2rem;margin:0 0 12px}
+    .hero p{color:var(--muted);margin:0 0 18px}
+    .search{display:flex;gap:8px}
+    .search input{flex:1;padding:12px 14px;border-radius:12px;border:1px solid rgba(255,255,255,0.03);background:var(--glass);color:var(--text)}
+    .search button{padding:12px 14px;border-radius:12px;border:none;background:var(--primary);color:#021021;font-weight:700}
 
-    .nav-center{flex:1;display:flex;align-items:center;gap:14px;margin-left:8px}
-    .search{flex:1;max-width:640px}
-    .search input{width:100%;padding:12px 16px;border-radius:999px;border:none;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));color:inherit;outline:none;box-shadow:inset 0 1px 0 rgba(255,255,255,0.02)}
+    .card-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:18px}
+    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:12px;padding:14px;display:flex;flex-direction:column;gap:10px;border:1px solid rgba(255,255,255,0.03)}
+    .thumb{height:200px;border-radius:10px;overflow:hidden;display:grid;place-items:center;background:linear-gradient(180deg,#061226 0%, #082033 100%)}
+    .thumb img{max-width:100%;max-height:100%;object-fit:contain}
+    .meta{display:flex;align-items:center;justify-content:space-between}
+    .meta .title{font-weight:700}
+    .meta .price{font-weight:800}
+    .desc{color:var(--muted);font-size:0.95rem}
+    .buy-row{display:flex;gap:8px;align-items:center}
+    .btn-buy{flex:1;padding:10px;border-radius:10px;border:none;background:linear-gradient(90deg,var(--primary),#7c3aed);color:#021021;font-weight:800;text-decoration:none;text-align:center}
+    .btn-wish{padding:10px;border-radius:10px;border:1px dashed rgba(255,255,255,0.03);background:transparent;color:var(--muted)}
 
-    .cta{display:flex;gap:10px;align-items:center}
-    .btn{padding:10px 14px;border-radius:999px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;cursor:pointer;font-weight:700}
-    .btn-primary{background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031024;border:none;box-shadow:0 8px 36px rgba(14,165,255,0.12)}
-    .icon-btn{background:transparent;padding:10px;border-radius:12px;border:1px solid rgba(255,255,255,0.03)}
-
-    /* hero */
-    .hero{display:grid;grid-template-columns:1fr 520px;gap:28px;align-items:center;padding:48px 0}
-    .hero h2{font-size:40px;line-height:1.02;margin:0;color:linear-gradient(90deg,var(--accent),var(--accent-3));}
-    .hero p{color:var(--muted);margin-top:14px;font-size:15px}
-    .kpis{display:flex;gap:12px;margin-top:18px}
-    .kpi{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:12px;border-radius:12px;border:1px solid rgba(255,255,255,0.02);min-width:120px;text-align:center}
-    .kpi strong{display:block;font-size:18px}
-
-    /* mockup */
-    .mock{position:relative;height:460px;border-radius:22px;background:linear-gradient(135deg, rgba(124,58,237,0.12), rgba(14,165,255,0.06));box-shadow:var(--shadow);display:flex;align-items:center;justify-content:center;overflow:visible;padding:24px}
-    .device{width:320px;height:420px;border-radius:24px;background:linear-gradient(180deg,#0b1220,#071022);display:flex;align-items:center;justify-content:center;box-shadow:0 20px 50px rgba(2,6,23,0.6);transform-origin:center}
-    .device img{width:86%;height:auto;border-radius:14px;object-fit:cover;box-shadow:0 18px 40px rgba(2,6,23,0.6)}
-    .float-1{position:absolute;left:36px;bottom:28px;padding:12px 18px;border-radius:12px;background:linear-gradient(90deg, rgba(255,255,255,0.04), rgba(255,255,255,0.02));border:1px solid rgba(255,255,255,0.03)}
-
-    /* animations */
-    @keyframes bob {0%{transform:translateY(0) rotate(0)}50%{transform:translateY(-12px) rotate(3deg)}100%{transform:translateY(0) rotate(0)}}
-    @keyframes pulse {0%{transform:scale(1)}50%{transform:scale(1.02)}100%{transform:scale(1)}}
-    .device{animation:bob 5s ease-in-out infinite}
-
-    /* features */
-    .features{display:grid;grid-template-columns:repeat(3,1fr);gap:18px;margin-top:24px}
-    .feature{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:16px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
-
-    /* products grid */
-    .products{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:18px;margin-top:28px}
-    .card{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));border-radius:14px;padding:12px;box-shadow:0 12px 30px rgba(2,6,23,0.5);position:relative;overflow:hidden}
-    .card img{width:100%;height:180px;object-fit:cover;border-radius:10px}
-    .tag{position:absolute;left:12px;top:12px;background:linear-gradient(90deg,var(--accent),var(--accent-2));padding:6px 10px;border-radius:999px;font-weight:800;font-size:12px;color:#021028;box-shadow:0 6px 12px rgba(2,6,23,0.4)}
-    .price{font-weight:800;margin-top:10px}
-    .meta{color:var(--muted);font-size:13px}
-    .add{margin-top:12px;padding:10px;border-radius:999px;border:none;cursor:pointer}
-
-    /* quick-view */
-    .quick{display:flex;gap:12px;align-items:center}
-
-    /* testimonials / faq */
-    .testimonials{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin-top:28px}
-    .quote{background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;border:1px solid rgba(255,255,255,0.02)}
-
-    /* cart drawer */
-    .cart-drawer{position:fixed;right:22px;top:80px;width:360px;background:linear-gradient(180deg,#071025,#05101b);border-radius:18px;box-shadow:0 30px 80px rgba(2,6,23,0.6);padding:14px;transform:translateX(420px);transition:transform .34s cubic-bezier(.2,.9,.3,1);z-index:80;border:1px solid rgba(255,255,255,0.03)}
-    .cart-drawer.open{transform:translateX(0)}
-    .cart-item{display:flex;gap:10px;align-items:center;margin-bottom:10px}
-    .badge{background:#fee2e2;color:#b91c1c;padding:6px 8px;border-radius:999px;font-weight:700}
-
-    /* footer */
-    footer{padding:36px 0;color:var(--muted);text-align:center;margin-top:36px;border-top:1px solid rgba(255,255,255,0.02)}
-
-    /* modal */
-    .modal-backdrop{position:fixed;inset:0;background:linear-gradient(180deg, rgba(2,6,23,0.6), rgba(2,6,23,0.7));display:none;align-items:center;justify-content:center;z-index:100}
-    .modal-backdrop.open{display:flex}
-    .modal{width:92%;max-width:920px;background:linear-gradient(180deg,#071023,#04101a);padding:18px;border-radius:14px;border:1px solid rgba(255,255,255,0.03)}
+    footer{margin-top:36px;padding:22px;border-radius:12px;background:linear-gradient(180deg, rgba(255,255,255,0.01), rgba(255,255,255,0.01));display:flex;justify-content:space-between;align-items:center}
+    .small{color:var(--muted);font-size:0.9rem}
 
     /* responsive */
-    @media(max-width:980px){.hero{grid-template-columns:1fr;}.search{display:none}.features{grid-template-columns:1fr}.testimonials{grid-template-columns:1fr}.mock{height:380px}.device{width:260px;height:340px}}
+    @media (max-width:1000px){.hero{grid-template-columns:1fr 320px}.card-grid{grid-template-columns:repeat(2,1fr)}}
+    @media (max-width:700px){.hero{grid-template-columns:1fr}.card-grid{grid-template-columns:1fr}.wrap{padding:12px;margin:18px auto}}
 
-    @media(max-width:520px){.nav-center{display:none}.logo{width:44px;height:44px}.brand h1{font-size:15px}}
-
-    /* small helpers */
-    .muted{color:var(--muted)}
-    .small{font-size:13px}
-    a{color:inherit;text-decoration:none}
-
+    /* subtle utilities */
+    .badge{background:rgba(255,255,255,0.04);padding:6px 8px;border-radius:999px;font-weight:700}
+    .kicker{color:var(--primary);font-weight:800}
   </style>
 </head>
 <body>
-  <header>
-    <div class="container nav">
+  <div class="wrap">
+    <header>
       <div class="brand">
-        <div class="logo">TR</div>
+        <div class="logo">SS</div>
         <div>
-          <h1>The Real Market</h1>
-          <small>Curated dropship finds</small>
+          <div style="font-size:1rem">ShopSmart <span style="color:var(--muted);font-weight:600">— Amazon Finds</span></div>
+          <div style="font-size:0.85rem;color:var(--muted)">Curated deals • I may earn a commission</div>
         </div>
       </div>
+      <nav>
+        <a href="#deals">Deals</a>
+        <a href="#categories">Categories</a>
+        <a href="#about">About</a>
+        <a class="cta" href="#newsletter">Join</a>
+      </nav>
+    </header>
 
-      <div class="nav-center">
-        <div class="search"><input id="searchInput" placeholder="Search products — headphones, watch..." aria-label="Search products" /></div>
-        <div class="kpis">
-          <div class="kpi"><small class="muted">Avg. conversion</small><strong>4.6%</strong></div>
-          <div class="kpi"><small class="muted">Avg. shipping</small><strong>7–14 days</strong></div>
-          <div class="kpi"><small class="muted">Support</small><strong>24/7</strong></div>
-        </div>
-      </div>
-
-      <div class="cta">
-        <button class="btn small" id="loginBtn">Login</button>
-        <button id="cartBtn" class="btn btn-primary">Cart 🛒 <span id="cartCount" style="margin-left:8px;opacity:0.9">0</span></button>
-      </div>
-    </div>
-  </header>
-
-  <main class="container">
     <section class="hero">
       <div>
-        <h2>Launch The Real Market — modern dropship template</h2>
-        <p>High-converting layouts, animated product mockups and a fast checkout flow — designed to turn visitors into buyers. Ready for Netlify, Vercel or a Shopify theme wrapper.</p>
+        <div class="kicker">Top picks</div>
+        <h1>Daily hand-picked Amazon deals — tested & reviewed</h1>
+        <p>Shop the best gadgets, home essentials, and trending accessories. Honest notes, short reviews and direct Amazon links.</p>
 
-        <div style="margin-top:20px;display:flex;gap:12px;flex-wrap:wrap">
-          <button class="btn-primary" onclick="document.getElementById('products').scrollIntoView({behavior:'smooth'})">Start Shopping</button>
-          <button class="btn" onclick="document.getElementById('features').scrollIntoView({behavior:'smooth'})">Why choose us</button>
-          <button class="btn icon-btn" onclick="openModal('demo')">Live Demo ↗</button>
+        <div class="search" role="search">
+          <input id="q" placeholder="Search products, e.g. wireless earbuds" />
+          <button onclick="document.getElementById('q').value && alert('Search simulated — this is a static template.');">Search</button>
         </div>
 
-        <div id="features" class="features">
-          <div class="feature">⚡<div style="font-weight:700;margin-top:8px">Conversion-first UI</div><div class="muted small" style="margin-top:6px">Bold CTAs, social proof and scarcity microcopy so users convert.</div></div>
-          <div class="feature">🔗<div style="font-weight:700;margin-top:8px">Supplier integrations</div><div class="muted small" style="margin-top:6px">CSV import, AliExpress sync-ready and webhook-friendly.</div></div>
-          <div class="feature">📦<div style="font-weight:700;margin-top:8px">Order management</div><div class="muted small" style="margin-top:6px">Simple tracking, returns and refund UI for better post-sale experience.</div></div>
-        </div>
-
-        <div style="margin-top:18px;display:flex;gap:12px;align-items:center">
-          <div style="background:linear-gradient(90deg,var(--accent),var(--accent-3));padding:10px 14px;border-radius:12px;font-weight:800;color:#031024">Free shipping over $49</div>
-          <div class="muted small">Secure payments • 30-day returns • 100% supplier checked</div>
-        </div>
-
-        <div style="margin-top:24px">
-          <h4 style="margin:0 0 8px 0">Trusted by sellers</h4>
-          <div style="display:flex;gap:12px;align-items:center">
-            <img src="https://images.unsplash.com/photo-1524504388940-b1c1722653e1?q=80&w=200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" width="72" height="72" style="border-radius:12px;object-fit:cover;box-shadow:0 10px 30px rgba(2,6,23,0.6)" alt="seller"/>
-            <div class="muted small">"Helped us scale to 4x monthly revenue with clean templates." — A. Merchant</div>
-          </div>
-        </div>
-
-      </div>
-
-      <div>
-        <div class="mock">
-          <div class="device" role="img" aria-label="product mockup">
-            <img src="https://images.unsplash.com/photo-1518444023854-4726d4b3d7b4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder" alt="product">
-          </div>
-          <div class="float-1">Limited offer · <strong>$29.99</strong></div>
-        </div>
-      </div>
-    </section>
-
-    <!-- Products -->
-    <section id="products">
-      <div style="display:flex;justify-content:space-between;align-items:end;gap:12px;flex-wrap:wrap">
-        <div>
-          <h3 style="margin:0;font-size:20px">Featured products</h3>
-          <p class="muted small" style="margin-top:6px">Hand-picked items that sell well for dropship stores.</p>
-        </div>
-        <div style="display:flex;gap:8px;align-items:center">
-          <label class="muted small">Sort</label>
-          <select id="sortSelect" class="small" aria-label="Sort products">
-            <option value="featured">Featured</option>
-            <option value="price-asc">Price: Low → High</option>
-            <option value="price-desc">Price: High → Low</option>
-          </select>
+        <div style="display:flex;gap:10px;margin-top:14px;flex-wrap:wrap">
+          <span class="badge">Free shipping</span>
+          <span class="badge">Top-rated</span>
+          <span class="badge">Under ₹3000</span>
         </div>
       </div>
 
-      <div class="products" style="margin-top:16px" id="productGrid">
-        <!-- product cards are injected via JS for easy editing -->
-      </div>
-
-      <div class="testimonials">
-        <div class="quote">"Fast delivery. Product as described. Highly recommended!"</div>
-        <div class="quote">"Great customer support and tracking. Bought twice already."</div>
-      </div>
-
-      <div style="margin-top:20px;display:flex;gap:12px;align-items:center;flex-wrap:wrap">
-        <div style="flex:1;min-width:260px">
-          <h4 style="margin:0 0 8px 0">Subscribe for exclusive dropship tips</h4>
-          <div style="display:flex;gap:8px">
-            <input id="email" placeholder="you@domain.com" style="flex:1;padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.04);background:transparent;color:inherit;" />
-            <button class="btn-primary" id="subscribeBtn">Subscribe</button>
-          </div>
-          <div id="subMsg" class="muted small" style="margin-top:8px"></div>
-        </div>
-
-        <div style="min-width:260px">
-          <h4 style="margin:0 0 8px 0">FAQ</h4>
-          <div class="muted small">Shipping takes 7–14 days. Returns within 30 days. Bulk supplier pricing available.</div>
-        </div>
-      </div>
-
-    </section>
-  </main>
-
-  <!-- cart drawer -->
-  <aside id="cart" class="cart-drawer" aria-hidden="true">
-    <div style="display:flex;justify-content:space-between;align-items:center">
-      <h3 style="margin:0 0 10px 0">Your cart</h3>
-      <button onclick="closeCart()" class="btn">Close</button>
-    </div>
-    <div id="cartItems"></div>
-    <div style="display:flex;justify-content:space-between;align-items:center;margin-top:12px;font-weight:700"><div>Total</div><div id="cartTotal">$0.00</div></div>
-    <button id="checkoutBtn" style="width:100%;margin-top:12px;padding:12px;border-radius:12px;border:none;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031024;font-weight:800">Checkout</button>
-    <div style="margin-top:10px;font-size:12px;color:var(--muted)">Payments: Stripe, PayPal support ready (demo).</div>
-  </aside>
-
-  <!-- modal quick view / live demo -->
-  <div id="modalBackdrop" class="modal-backdrop" role="dialog" aria-modal="true">
-    <div class="modal" id="modalContent"></div>
-  </div>
-
-  <footer>
-    © <span id="year"></span> The Real Market — Built for dropshippers • <span class="muted">Designed for conversion</span>
-  </footer>
-
-  <script>
-    // --- Data: products ---
-    const products = [
-      {id:1,title:'UltraLight Headphones',desc:'Clear sound, foldable design. Comfortable ear pads and long battery life.',price:29.99,tag:'Best Seller',img:'https://images.unsplash.com/photo-1518444023854-4726d4b3d7b4?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
-      {id:2,title:'Smart Watch Mini',desc:'Fitness tracking, message & call notifications, water resistant.',price:39.99,tag:'Trending',img:'https://images.unsplash.com/photo-1519744792095-2f2205e87b6f?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
-      {id:3,title:'Portable Blender',desc:'USB rechargeable, travel friendly. Perfect for smoothies on the go.',price:24.50,tag:'New',img:'https://images.unsplash.com/photo-1592878849126-8b9f9d6c5f1a?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
-      {id:4,title:'Wireless Charger',desc:'Fast charge for phones, slim pad design with anti-slip.',price:19.00,tag:'Hot',img:'https://images.unsplash.com/photo-1509395176047-4a66953fd231?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
-      {id:5,title:'LED Ring Light',desc:'Perfect for content creators — adjustable brightness & color temp.',price:34.99,tag:'Staff Pick',img:'https://images.unsplash.com/photo-1504198453319-5ce911bafcde?q=80&w=1200&auto=format&fit=crop&ixlib=rb-4.0.3&s=placeholder'},
-    ];
-
-    // --- Utilities ---
-    function format(n){return '$' + n.toFixed(2)}
-    function el(q){return document.querySelector(q)}
-    function elAll(q){return Array.from(document.querySelectorAll(q))}
-
-    // --- Cart state with localStorage persistence ---
-    let cart = JSON.parse(localStorage.getItem('tr_cart')||'[]');
-    const cartBtn = el('#cartBtn');
-    const cartDrawer = el('#cart');
-    const cartItemsEl = el('#cartItems');
-    const cartTotalEl = el('#cartTotal');
-    const cartCountEl = el('#cartCount');
-
-    function saveCart(){localStorage.setItem('tr_cart', JSON.stringify(cart));}
-
-    function addToCart(id){
-      const p = products.find(x=>x.id===id); if(!p) return;
-      const it = cart.find(x=>x.id===id);
-      if(it) it.qty++;
-      else cart.push({id:p.id,title:p.title,price:p.price,img:p.img,qty:1});
-      saveCart(); renderCart(); openCart(); flashCartCount();
-    }
-
-    function increase(id){const it = cart.find(i=>i.id===id); if(it){it.qty++; saveCart(); renderCart();}}
-    function decrease(id){const it = cart.find(i=>i.id===id); if(it){it.qty--; if(it.qty<=0) cart = cart.filter(x=>x.id!==id); saveCart(); renderCart();}}
-
-    function renderCart(){
-      cartCountEl.textContent = cart.reduce((s,i)=>s+i.qty,0);
-      if(cart.length===0){cartItemsEl.innerHTML='<div style="color:var(--muted)">Cart is empty</div>';cartTotalEl.textContent=format(0);return}
-      cartItemsEl.innerHTML='';
-      let total=0;
-      cart.forEach(i=>{
-        total += i.price * i.qty;
-        const div=document.createElement('div');div.className='cart-item';
-        div.innerHTML = `
-          <img src="${i.img}" width="56" height="56" style="border-radius:8px;object-fit:cover">
-          <div style=\"flex:1\">\n            <div style=\"font-weight:700\">${i.title}</div>\n            <div style=\"color:var(--muted);font-size:13px\">${format(i.price)} · Qty <strong>${i.qty}</strong></div>\n          </div>\n          <div>\n            <button onclick=\"decrease(${i.id})\" style=\"margin-right:6px\">-</button>\n            <button onclick=\"increase(${i.id})\">+</button>\n          </div>`;
-        cartItemsEl.appendChild(div);
-      })
-      cartTotalEl.textContent = format(total);
-    }
-
-    function openCart(){cartDrawer.classList.add('open');cartDrawer.setAttribute('aria-hidden','false')}
-    function closeCart(){cartDrawer.classList.remove('open');cartDrawer.setAttribute('aria-hidden','true')}
-
-    cartBtn.addEventListener('click',()=>{cartDrawer.classList.toggle('open')});
-
-    // --- Product grid rendering & interactions ---
-    const productGrid = el('#productGrid');
-    function renderProducts(list){productGrid.innerHTML='';
-      list.forEach(p=>{
-        const card = document.createElement('div'); card.className='card';
-        card.innerHTML = `
-          <div style="position:relative">
-            <img loading="lazy" src="${p.img}" alt="${p.title}">
-            <div class="tag">${p.tag}</div>
-          </div>
-          <div style="margin-top:12px;font-weight:700">${p.title}</div>
-          <div class="meta" style="margin-top:6px">${p.desc}</div>
-          <div class="price">${format(p.price)}</div>
-          <div style="display:flex;gap:8px;margin-top:12px">
-            <button class="add btn-primary" onclick="addToCart(${p.id})">Add to cart</button>
-            <button class="btn" onclick="openQuick(${p.id})">Quick view</button>
-          </div>
-        `;
-        productGrid.appendChild(card);
-      })
-    }
-
-    // quick view modal
-    const modalBackdrop = el('#modalBackdrop');
-    const modalContent = el('#modalContent');
-    function openQuick(id){openModal('product',id)}
-
-    function openModal(type,id){
-      if(type==='product'){
-        const p = products.find(x=>x.id===id);
-        modalContent.innerHTML = `
-          <div style="display:grid;grid-template-columns:1fr 1fr;gap:12px;align-items:center">
-            <img src="${p.img}" style="width:100%;border-radius:10px;object-fit:cover" alt="${p.title}">
+      <aside style="background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px">
+        <h3 style="margin:0 0 6px">Featured deal</h3>
+        <div style="color:var(--muted);margin-bottom:12px">Limited time — only while stocks last</div>
+        <div style="display:grid;gap:8px">
+          <div style="display:flex;gap:10px;align-items:center">
+            <img src="IMG_SRC_HERE" alt="featured" style="width:74px;height:74px;object-fit:contain;border-radius:8px;background:#021022" />
             <div>
-              <h3 style="margin-top:0">${p.title}</h3>
-              <div class="muted small">${p.tag}</div>
-              <p style="margin-top:8px" class="muted">${p.desc}</p>
-              <div style="font-weight:800;margin-top:8px">${format(p.price)}</div>
-              <div style="display:flex;gap:8px;margin-top:12px">
-                <button class="btn-primary" onclick="addToCart(${p.id})">Add to cart</button>
-                <button class="btn" onclick="closeModal()">Close</button>
-              </div>
+              <div style="font-weight:800">Sample Wireless Headphones</div>
+              <div style="color:var(--muted)">Noise-cancelling • 30h battery</div>
             </div>
           </div>
-        `;
-      } else if(type==='demo'){
-        modalContent.innerHTML = `
-          <h3 style="margin-top:0">Live demo</h3>
-          <p class="muted small">This preview is a static demo. To integrate with payments and supplier sync, wire Stripe, your supplier APIs and order webhooks.</p>
-          <div style="margin-top:12px;display:flex;gap:8px;flex-wrap:wrap">
-            <div style="padding:12px;border-radius:10px;background:linear-gradient(90deg,var(--accent),var(--accent-2));color:#031024;font-weight:800">Preview checkout</div>
-            <div style="padding:12px;border-radius:10px;border:1px solid rgba(255,255,255,0.03)">Integrations: Stripe, PayPal, ShipStation</div>
+
+          <div style="display:flex;gap:8px">
+            <!-- Replace AFFILIATE_LINK_HERE with your Amazon associate link -->
+            <a class="btn-buy" href="AFFILIATE_LINK_HERE" target="_blank" rel="noopener">Buy on Amazon</a>
+            <button class="btn-wish" onclick="alert('Saved to wishlist (demo)')">Save</button>
           </div>
-        `;
-      }
-      modalBackdrop.classList.add('open');
-    }
-    function closeModal(){modalBackdrop.classList.remove('open');}
-    modalBackdrop.addEventListener('click',(e)=>{if(e.target===modalBackdrop) closeModal();});
+        </div>
+      </aside>
+    </section>
 
-    // --- Search & sort ---
-    const searchInput = el('#searchInput');
-    const sortSelect = el('#sortSelect');
-    function applyFilters(){
-      const q = (searchInput.value||'').toLowerCase().trim();
-      let list = products.filter(p=> p.title.toLowerCase().includes(q) || p.desc.toLowerCase().includes(q) || p.tag.toLowerCase().includes(q));
-      const sort = sortSelect.value;
-      if(sort==='price-asc') list = list.sort((a,b)=>a.price-b.price);
-      if(sort==='price-desc') list = list.sort((a,b)=>b.price-a.price);
-      renderProducts(list);
-    }
-    searchInput && searchInput.addEventListener('input',()=>applyFilters());
-    sortSelect && sortSelect.addEventListener('change',()=>applyFilters());
+    <main id="deals">
+      <h2 style="margin:6px 0 16px">Top Deals</h2>
+      <section class="card-grid" id="products">
 
-    // --- Subscribe demo ---
-    el('#subscribeBtn').addEventListener('click',()=>{
-      const email = el('#email').value.trim();
-      if(!email || !email.includes('@')){el('#subMsg').textContent='Enter a valid email'; return}
-      el('#subMsg').textContent='Thanks — check your inbox for a welcome email (demo).';
-      el('#email').value='';
-    })
+        <!-- Product card template: copy/duplicate this article and change image, text, price, and link -->
+        <article class="card">
+          <div class="thumb">
+            <img src="IMG_SRC_HERE" alt="Product image" />
+          </div>
+          <div class="meta">
+            <div class="title">Product Name — short</div>
+            <div class="price">₹2,499</div>
+          </div>
+          <div class="desc">Short one-line description or reason to buy. Good for SEO and conversion.</div>
+          <div class="buy-row">
+            <!-- Replace AFFILIATE_LINK_HERE with your Amazon associate link -->
+            <a class="btn-buy" href="AFFILIATE_LINK_HERE" target="_blank" rel="noopener">Buy — Affiliate</a>
+            <button class="btn-wish" onclick="copyAffiliate('AFFILIATE_LINK_HERE')">Copy link</button>
+          </div>
+        </article>
 
-    // --- Checkout demo (no real payments) ---
-    el('#checkoutBtn').addEventListener('click',()=>{
-      if(cart.length===0){alert('Your cart is empty'); return}
-      openModal('demo');
-    })
+        <!-- Sample second card -->
+        <article class="card">
+          <div class="thumb"><img src="IMG_SRC_HERE" alt="Product 2" /></div>
+          <div class="meta"><div class="title">Compact Power Bank</div><div class="price">₹1,099</div></div>
+          <div class="desc">Fast charging power bank with compact form factor.</div>
+          <div class="buy-row">
+            <a class="btn-buy" href="AFFILIATE_LINK_HERE" target="_blank" rel="noopener">Buy — Affiliate</a>
+            <button class="btn-wish" onclick="copyAffiliate('AFFILIATE_LINK_HERE')">Copy link</button>
+          </div>
+        </article>
 
-    // helper: flash cart count
-    function flashCartCount(){cartCountEl.animate([{transform:'scale(1)'},{transform:'scale(1.15)'},{transform:'scale(1)'}],{duration:350})}
+        <!-- Sample third card -->
+        <article class="card">
+          <div class="thumb"><img src="IMG_SRC_HERE" alt="Product 3" /></div>
+          <div class="meta"><div class="title">Smart LED Bulb</div><div class="price">₹699</div></div>
+          <div class="desc">Works with Alexa and Google Home.</div>
+          <div class="buy-row">
+            <a class="btn-buy" href="AFFILIATE_LINK_HERE" target="_blank" rel="noopener">Buy — Affiliate</a>
+            <button class="btn-wish" onclick="copyAffiliate('AFFILIATE_LINK_HERE')">Copy link</button>
+          </div>
+        </article>
 
-    // initial render
+      </section>
+
+      <section id="newsletter" style="margin-top:28px;background:linear-gradient(180deg, rgba(255,255,255,0.02), rgba(255,255,255,0.01));padding:18px;border-radius:12px;display:flex;align-items:center;justify-content:space-between;gap:18px">
+        <div>
+          <div style="font-weight:800">Get weekly deals</div>
+          <div style="color:var(--muted)">Short email newsletter highlighting best discounts.</div>
+        </div>
+        <div style="display:flex;gap:8px">
+          <input id="email" placeholder="name@example.com" style="padding:10px;border-radius:10px;border:1px solid rgba(255,255,255,0.03);background:transparent;color:var(--text)" />
+          <button class="btn-buy" onclick="alert('Thanks — demo subscription')">Subscribe</button>
+        </div>
+      </section>
+
+    </main>
+
+    <footer>
+      <div class="small">© <span id="year"></span> ShopSmart — Amazon Associate</div>
+      <div class="small">Made with ❤️ • <a href="#about" style="color:var(--muted);text-decoration:none">About</a></div>
+    </footer>
+  </div>
+
+  <script>
     document.getElementById('year').textContent = new Date().getFullYear();
-    renderProducts(products);
-    renderCart();
 
-    // expose functions for inline onclicks
-    window.addToCart = addToCart; window.increase = increase; window.decrease = decrease; window.openQuick = openQuick; window.openModal = openModal; window.closeModal = closeModal; window.openCart = openCart; window.closeCart = closeCart;
+    function copyAffiliate(link){
+      // Copies the placeholder link to clipboard for convenience
+      navigator.clipboard && navigator.clipboard.writeText(link).then(()=>{
+        alert('Affiliate link copied to clipboard (demo). Replace placeholder links in HTML with your real Amazon associate links.');
+      }).catch(()=>{
+        prompt('Copy this affiliate link:', link);
+      });
+    }
 
+    // Basic: replace placeholders with sample images if user opens file locally
+    document.querySelectorAll('img').forEach(img=>{
+      if(img.src.includes('IMG_SRC_HERE')){
+        img.src = 'data:image/svg+xml;utf8,' + encodeURIComponent('<svg xmlns="http://www.w3.org/2000/svg" width="600" height="400"><rect width="100%" height="100%" fill="#021022"/><text x="50%" y="50%" fill="#888" font-size="20" text-anchor="middle" dominant-baseline="middle">Replace image URL</text></svg>');
+      }
+    });
   </script>
 </body>
 </html>
